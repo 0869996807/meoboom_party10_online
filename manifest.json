@@ -1,0 +1,21 @@
+{
+  "name": "MÈO BOOM! Party 10",
+  "short_name": "MÈO BOOM!",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f0f12",
+  "theme_color": "#111111",
+  "description": "Game thẻ bài tiếng Việt, chơi offline (pass-and-play) tối đa 10 người.",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

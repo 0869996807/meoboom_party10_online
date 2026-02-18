@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#111111" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icons/icon-192.png" />
+  <title>MÈO BOOM! Party 10</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">😼💥</div>
+      <div>
+        <div class="title">MÈO BOOM! Party 10</div>
+        <div class="subtitle">Game thẻ bài tiếng Việt • Chơi offline trên điện thoại</div>
+      </div>
+    </div>
+    <button id="btnInstall" class="btn ghost hidden">Cài lên màn hình</button>
+  </header>
+
+  <main class="wrap">
+    <section id="setup" class="card">
+      <h2>Thiết lập ván</h2>
+      <div class="grid">
+        <label class="field">
+          <span>Số người chơi</span>
+          <input id="playerCount" type="number" min="4" max="10" value="10" />
+          <small>4–10 người. 10 người = 9 lá Boom.</small>
+        </label>
+
+        <label class="field">
+          <span>Chế độ</span>
+          <select id="mode">
+            <option value="classic">Bộ 1: Mèo Boom (hài bựa)</option>
+            <option value="space">Bộ 2: Mèo Vũ Trụ (chaotic)</option>
+          </select>
+          <small>Hai bộ khác nội dung lá & độ “căng”.</small>
+        </label>
+
+        <label class="field">
+          <span>Ngôn ngữ</span>
+          <select disabled>
+            <option>Tiếng Việt (mặc định)</option>
+          </select>
+          <small>Tất cả mô tả thẻ đều là tiếng Việt.</small>
+        </label>
+      </div>
+
+      <div class="row">
+        <button id="btnStart" class="btn primary">Bắt đầu</button>
+        <button id="btnHow" class="btn">Hướng dẫn</button>
+        <button id="btnResetAll" class="btn danger ghost">Xoá dữ liệu</button>
+      </div>
+
+      <details class="details">
+        <summary>Ghi chú quan trọng</summary>
+        <ul>
+          <li>Game chơi “cùng máy”: chuyền điện thoại theo lượt. Không cần mạng.</li>
+          <li>Mỗi người bắt đầu: <b>7 lá</b> + <b>1 lá Gỡ Boom</b>.</li>
+          <li>Trong chồng bài còn lại: số Boom = số người − 1.</li>
+        </ul>
+      </details>
+    </section>
+
+    <section id="game" class="card hidden">
+      <div class="gameHead">
+        <div>
+          <div class="hline">
+            <span class="pill" id="pillMode"></span>
+            <span class="pill" id="pillPlayers"></span>
+            <span class="pill" id="pillAlive"></span>
+          </div>
+          <h2 id="turnTitle">Lượt: Người 1</h2>
+          <div class="sub" id="turnSub">Đưa điện thoại cho Người 1. Nhấn “Bắt đầu lượt”.</div>
+        </div>
+        <div class="deckBox">
+          <div class="deckCount"><span id="deckCount">0</span> lá</div>
+          <button id="btnDraw" class="btn primary">Rút bài</button>
+          <button id="btnEndTurn" class="btn">Kết thúc lượt</button>
+        </div>
+      </div>
+
+      <div class="twoCol">
+        <section class="panel">
+          <h3>Bài trên tay</h3>
+          <div id="hand" class="hand"></div>
+          <div class="row">
+            <button id="btnPlaySelected" class="btn">Đánh lá đã chọn</button>
+            <button id="btnDiscardSelected" class="btn ghost">Bỏ lá đã chọn</button>
+          </div>
+          <small class="hint">Chạm để chọn lá. Chạm giữ để xem mô tả.</small>
+        </section>
+
+        <section class="panel">
+          <h3>Nhật ký</h3>
+          <div id="log" class="log"></div>
+          <div class="row">
+            <button id="btnPeek" class="btn ghost">Xem 3/5 lá (nếu có)</button>
+            <button id="btnSave" class="btn ghost">Lưu</button>
+          </div>
+          <small class="hint">Game tự lưu. “Lưu” để chắc chắn khi thoát app.</small>
+        </section>
+      </div>
+
+      <div class="row">
+        <button id="btnBack" class="btn ghost">Về màn hình chính</button>
+        <button id="btnNew" class="btn danger">Chơi ván mới</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modals -->
+  <dialog id="dlgHow" class="dlg">
+    <h3>Hướng dẫn nhanh</h3>
+    <ol>
+      <li>Mỗi lượt: bạn có thể <b>đánh bài</b> (0+ lá), sau đó <b>rút 1 lá</b>.</li>
+      <li>Nếu rút trúng <b>Boom</b>:
+        <ul>
+          <li>Có <b>Gỡ Boom</b> → dùng ngay, rồi <b>đặt Boom lại</b> vào vị trí tuỳ chọn (trên / giữa / dưới).</li>
+          <li>Không có → <b>loại khỏi ván</b>.</li>
+        </ul>
+      </li>
+      <li>Đánh bài hành động sẽ hiện hướng dẫn trên màn hình.</li>
+      <li>Còn lại 1 người → thắng.</li>
+    </ol>
+    <div class="row right">
+      <button class="btn" onclick="document.getElementById('dlgHow').close()">Đóng</button>
+    </div>
+  </dialog>
+
+  <dialog id="dlgCard" class="dlg">
+    <h3 id="cardName">Tên lá</h3>
+    <p id="cardDesc" class="cardDesc"></p>
+    <div class="row right">
+      <button class="btn" id="btnCloseCard">Đóng</button>
+    </div>
+  </dialog>
+
+  <dialog id="dlgPrompt" class="dlg">
+    <h3 id="promptTitle">Chọn</h3>
+    <div id="promptBody"></div>
+    <div class="row right">
+      <button class="btn" id="promptCancel">Huỷ</button>
+      <button class="btn primary" id="promptOk">OK</button>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
